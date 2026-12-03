@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you refer to the rules of Nomalos, please cite them as below."
+title: "Nomalos: Comprehensive Rules"
+type: dataset
+version: "1.0"
+date-released: "2026-12-03"
+license: CC-BY-4.0
+url: "https://hilovids.com/nomalos/rules"
+authors:
+  - family-names: Murphy
+    given-names: Davis
+keywords:
+  - Nomalos
+  - abstract strategy game
+  - board game
+  - game rules
+abstract: >-
+  The complete, numbered rules of Nomalos, an abstract strategy game
+  created by Davis Murphy in July 2020. Players place pieces that never move;
+  any group of a player's own pieces that reaches an even size is removed,
+  together with the spaces beneath it. Includes the alternate rule set
+  Divergent Nomalos and a notation for recording games.
+preferred-citation:
+  type: generic
+  title: "Nomalos"
+  authors:
+    - family-names: Murphy
+      given-names: Davis
+  year: 2020
+  month: 7
+  url: "https://hilovids.com/nomalos/rules"
+  notes: "Game created July 2020. Comprehensive Rules version 1.0 published December 2026."

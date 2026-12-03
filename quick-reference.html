@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nomalos: Quick Reference</title>
+<meta name="author" content="Davis Murphy">
+<style>
+  @page { size: letter; margin: 0.45in 0.5in; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Cambria, Georgia, serif; font-size: 9.8pt; line-height: 1.34; color: #111; }
+  h1 { font-size: 24pt; margin: 0; letter-spacing: 0.06em; font-variant: small-caps; }
+  .sub { margin: 2px 0 0; font-style: italic; color: #333; }
+  .meta { margin-top: 3px; font-size: 8.6pt; color: #444; }
+  header { border-bottom: 1.2px solid #111; padding-bottom: 6px; margin-bottom: 8px; }
+  h2 { font-size: 11pt; font-variant: small-caps; letter-spacing: 0.04em; margin: 10px 0 3px; border-bottom: 0.6px solid #999; padding-bottom: 1px; }
+  h2:first-child { margin-top: 0; }
+  .cols { display: grid; grid-template-columns: 1.05fr 1fr; gap: 20px; }
+  ol, ul { margin: 3px 0; padding-left: 20px; }
+  li { margin: 2.5px 0; }
+  p { margin: 3px 0; }
+  .note { font-size: 8.8pt; color: #333; }
+  .ex { margin: 0 0 8px; break-inside: avoid; }
+  .ex .t { font-weight: bold; font-size: 9.2pt; }
+  .row { display: flex; align-items: center; gap: 5px; margin: 3px 0 2px; }
+  .arrow { font-size: 11pt; color: #555; }
+  .cap { font-size: 8.8pt; color: #222; }
+  .legend { display: flex; gap: 12px; align-items: center; font-size: 8.4pt; color: #333; margin: 0 0 6px; flex-wrap: wrap; }
+  .legend span { display: inline-flex; align-items: center; gap: 4px; }
+  .footnote { margin-top: 10px; border-top: 0.6px solid #999; padding-top: 5px; font-size: 8.6pt; color: #333; }
+  .more { margin-top: 10px; font-size: 8.8pt; border: 0.6px solid #999; border-radius: 4px; padding: 5px 7px; }
+  a { color: inherit; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Nomalos</h1>
+  <p class="sub">An abstract strategy game. Place pieces, never move them, and never let a group of yours be even.</p>
+  <p class="meta">Created by Davis Murphy, July 2020 · Quick reference for the Comprehensive Rules v1.0 · CC BY 4.0</p>
+</header>
+
+<div class="cols">
+<section>
+  <h2>The idea</h2>
+  <p>Nomalos is an abstract strategy game involving the placement of pieces on a board. Players maximise their territory through the construction of same-coloured islands containing odd numbers of connected pieces. It was designed to draw the greatest possible strategic depth from the fewest and simplest rules.</p>
+
+  <h2>Terms</h2>
+  <p><b>Adjacent:</b> sharing an edge. Diagonals never count.</p>
+  <p><b>Island:</b> a group of one player’s pieces connected through adjacent spaces. Your opponent’s pieces never join or split your islands.</p>
+  <p><b>Removed space:</b> a space that has left the board. Nobody may play on it again.</p>
+
+  <h2>Rules</h2>
+  <p class="note">These are the standard rules. For the alternate rule set, see Divergent Nomalos below.*</p>
+  <ol>
+    <li>Players take turns.</li>
+    <li>On your turn, place one of your pieces on any empty space.</li>
+    <li>If the piece you placed is now part of an <b>even</b> island, that island is removed: its pieces, and the spaces they were on, leave the board. Odd islands stay.</li>
+    <li>The game ends when every space is occupied or removed.</li>
+    <li>When there are no more spaces to play on, the player with the most pieces on the board wins. Removed spaces count for no one.</li>
+  </ol>
+  <p class="note"><b>Standard game:</b> two players, White first, on an empty 11&thinsp;×&thinsp;11 grid. These are conventions, not rules.</p>
+
+  <h2>Good to know</h2>
+  <ul>
+    <li>A board of <i>N</i> spaces always takes exactly <i>N</i> turns.</li>
+    <li>Only the island you just played into is checked, including any islands your piece joined. No other island is removed, and there are no chain reactions.</li>
+    <li>Count before you connect: add up the islands you are joining, plus one for the new piece. Odd is safe.</li>
+    <li>No island can ever be a solid 2&thinsp;×&thinsp;2 square or larger. Territory is built from lines, branches and loops.</li>
+  </ul>
+
+  <p class="more"><b>Full rules</b>, numbered for reference, in HTML, PDF, Markdown and plain text: <a href="https://hilovids.com/nomalos/rules"><b>hilovids.com/nomalos/rules</b></a></p>
+</section>
+
+<section>
+  <h2>Examples</h2>
+  <div class="legend">
+    <span id="lg-w"></span><span id="lg-b"></span><span id="lg-n"></span><span id="lg-x"></span>
+  </div>
+  <div id="examples"></div>
+</section>
+</div>
+
+<p class="footnote">* <b>Divergent Nomalos</b> is an alternate rule set, and the form in which the game was first played. When an even island is removed, its pieces leave but its spaces stay, empty and playable; the game ends when every space is occupied. Because spaces return to play, a Divergent game is not guaranteed to end, so players may agree on a move limit.</p>
+
+<script>
+// A board is rows joined by "|". W/B: pieces. w/b: the piece just placed.
+// X: a removed space. ".": empty.
+function board(spec, cell = 19) {
+  const rows = spec.split("|");
+  const h = rows.length, w = rows[0].length;
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" width="${w * cell + 1}" height="${h * cell + 1}" viewBox="-0.5 -0.5 ${w * cell + 1} ${h * cell + 1}">`;
+  rows.forEach((row, y) => [...row].forEach((ch, x) => {
+    const px = x * cell, py = y * cell, cx = px + cell / 2, cy = py + cell / 2, r = cell * 0.36;
+    if (ch === "X") {
+      s += `<rect x="${px}" y="${py}" width="${cell}" height="${cell}" fill="#cfcfcf"/>`;
+      s += `<path d="M${px + 5} ${py + 5}L${px + cell - 5} ${py + cell - 5}M${px + cell - 5} ${py + 5}L${px + 5} ${py + cell - 5}" stroke="#666" stroke-width="1.2"/>`;
+    }
+    s += `<rect x="${px}" y="${py}" width="${cell}" height="${cell}" fill="none" stroke="#777" stroke-width="0.8"/>`;
+    if ("WwBb".includes(ch)) {
+      const black = ch === "B" || ch === "b";
+      s += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${black ? "#222" : "#fff"}" stroke="#111" stroke-width="1.1"/>`;
+      if (ch === "w" || ch === "b") s += `<circle cx="${cx}" cy="${cy}" r="${r * 0.32}" fill="${black ? "#fff" : "#111"}"/>`;
+    }
+  }));
+  return s + "</svg>";
+}
+
+const examples = [
+  { t: "A pair is removed",
+    b: ["...|.W.|...", "...|.Ww|...", "...|.XX|..."],
+    c: "White’s new piece makes an island of two. Two is even: both pieces and both spaces leave the board." },
+  { t: "Four is removed",
+    b: ["...|.W.|.WW", "...|.Ww|.WW", "...|.XX|.XX"],
+    c: "An island of three is safe. A fourth piece makes it even, and all four spaces are gone." },
+  { t: "Joining two islands",
+    b: ["...|.W.|..W", "...|.Ww|..W"],
+    c: "Two lone pieces bridged by a third make an island of three. Odd, so it stays." },
+  { t: "Only one colour counts",
+    b: ["...|.W.|.BW", "...|.Ww|.BW"],
+    c: "Four pieces touch, but White’s island is three and Black’s is one. Both odd: nothing happens." },
+  { t: "Removed spaces are walls",
+    b: ["...|WXW|..."],
+    c: "Nobody can play on the removed space, so these two White pieces can only ever be joined the long way round." },
+  { t: "A whole game on 2 × 2",
+    b: ["W.|..", "W.|.b", "Ww|.B", "XX|.B", "XX|bB", "XX|XX"],
+    c: "White pairs up and loses the top row; Black does the same with the bottom. Nothing is left: a 0–0 tie." },
+];
+
+document.getElementById("examples").innerHTML = examples.map((e, i) => `
+  <div class="ex">
+    <div class="t">${i + 1}. ${e.t}</div>
+    <div class="row">${e.b.map(s => board(s)).join('<span class="arrow">→</span>')}</div>
+    <div class="cap">${e.c}</div>
+  </div>`).join("");
+
+const swatch = spec => board(spec, 15);
+document.getElementById("lg-w").innerHTML = swatch("W") + "White";
+document.getElementById("lg-b").innerHTML = swatch("B") + "Black";
+document.getElementById("lg-n").innerHTML = swatch("w") + "piece just placed";
+document.getElementById("lg-x").innerHTML = swatch("X") + "removed space";
+</script>
+</body>
+</html>

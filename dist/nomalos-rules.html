@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nomalos: Comprehensive Rules</title>
+<meta name="author" content="Davis Murphy">
+<meta name="description" content="The complete, numbered rules of Nomalos, an abstract strategy game created by Davis Murphy in July 2020.">
+<style>
+  :root { color-scheme: light; }
+  body { margin: 0; background: #fff; color: #111; font: 16px/1.55 Cambria, Georgia, serif; }
+  main { max-width: 46rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+  nav.formats { font-size: 0.9rem; color: #555; border: 1px solid #ddd; border-radius: 6px; padding: 0.5rem 0.75rem; margin: 0 0 1.5rem; }
+  nav.formats a { color: #111; }
+  h1 { font-size: 2rem; margin: 0 0 0.25rem; }
+  h2 { font-size: 1.35rem; margin: 2.2rem 0 0.5rem; border-bottom: 1px solid #ccc; padding-bottom: 0.2rem; }
+  h3 { font-size: 1.05rem; margin: 1.5rem 0 0.4rem; }
+  p { margin: 0.45rem 0; }
+  p.rule .num { font-weight: bold; color: #111; text-decoration: none; margin-right: 0.15rem; }
+  p.rule.sub { margin-left: 1.75rem; }
+  a.ref { color: inherit; text-decoration: underline dotted; }
+  :target { background: #fff6cc; }
+  code { font: 0.92em Consolas, monospace; background: #f3f3f3; padding: 0 0.2em; border-radius: 3px; }
+  pre { background: #f3f3f3; padding: 0.75rem 1rem; border-radius: 6px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  hr { border: 0; border-top: 1px solid #ddd; margin: 2rem 0; }
+  .footnotes { font-size: 0.92rem; border-top: 1px solid #ccc; margin-top: 2.5rem; padding-top: 0.5rem; }
+  .footnotes a.back { text-decoration: none; }
+  sup.fnref a { text-decoration: none; }
+  @media print {
+    @page { size: letter; margin: 0.7in 0.75in; }
+    body { font-size: 11pt; }
+    main { max-width: none; padding: 0; }
+    nav.formats { display: none; }
+    a, a.ref { color: inherit; text-decoration: none; }
+    .footnotes a.back { display: none; }
+    h2, h3 { break-after: avoid; }
+    p, pre, li { break-inside: avoid; }
+    :target { background: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+<nav class="formats">Also available as
+  <a href="nomalos-rules.pdf">PDF</a> ·
+  <a href="nomalos-rules.md">Markdown</a> ·
+  <a href="nomalos-rules.txt">plain text</a> ·
+  <a href="nomalos-quick-reference.pdf">one-page quick reference (PDF)</a>
+</nav>
+<h1 id="nomalos-comprehensive-rules">Nomalos: Comprehensive Rules</h1>
+<p>Created by Davis Murphy, July 2020. This edition: version 1.0, December 2026. The latest edition is always at <a href="https://hilovids.com/nomalos/rules">hilovids.com/nomalos/rules</a>.</p>
+<p>Nomalos is an abstract strategy game involving the placement of pieces on a board. Players maximise their territory through the construction of same-coloured islands containing odd numbers of connected pieces. It was designed to draw the greatest possible strategic depth from the fewest and simplest rules.</p>
+<p>The name comes from the English <em>no</em> and the Greek ὁμαλός (<em>homalós</em>), "smooth, even". It isn't proper Greek, but the name stuck.</p>
+<p>An alternate rule set, Divergent Nomalos, is described in a footnote.<sup class="fnref"><a href="#fn-divergent" id="fnref-divergent-1">1</a></sup></p>
+<p>Rules are numbered so they can be cited, for example "Nomalos Comprehensive Rules v1.0, <a class="ref" href="#r200.3">200.3</a>". Section 3 describes the standard game: its settings are conventions, not rules.</p>
+<h2 id="contents">Contents</h2>
+<ol><li>Definitions (<a class="ref" href="#r100">100</a>)</li><li>The Rules (<a class="ref" href="#r200">200</a>–<a class="ref" href="#r201">201</a>)</li><li>The Standard Game (<a class="ref" href="#r300">300</a>)</li><li>Notation (<a class="ref" href="#r400">400</a>)</li></ol>
+<hr>
+<h2 id="1-definitions">1. Definitions</h2>
+<h3 id="r100">100. Terms</h3>
+<p id="r100.1" class="rule"><a class="num" href="#r100.1">100.1.</a> A <strong>board</strong> is a set of <strong>spaces</strong>.</p>
+<p id="r100.2" class="rule"><a class="num" href="#r100.2">100.2.</a> Two spaces are <strong>adjacent</strong> if they share an edge. On a square grid, connections are strictly orthogonal: diagonal spaces are not adjacent.</p>
+<p id="r100.3" class="rule"><a class="num" href="#r100.3">100.3.</a> Each player has their own <strong>colour</strong> of pieces.</p>
+<p id="r100.4" class="rule"><a class="num" href="#r100.4">100.4.</a> A space is <strong>empty</strong>, <strong>occupied</strong> (it holds a piece), or <strong>removed</strong> (it has been taken off the board; see <a class="ref" href="#r200.3">200.3</a>).</p>
+<p id="r100.5" class="rule"><a class="num" href="#r100.5">100.5.</a> An <strong>island</strong> is a group of pieces of one colour connected through adjacent spaces, together with every piece of that colour connected to it. A lone piece is an island of one.</p>
+<p id="r100.6" class="rule"><a class="num" href="#r100.6">100.6.</a> An island's <strong>size</strong> is the number of pieces in it. An island is <strong>odd</strong> or <strong>even</strong> according to its size.</p>
+<hr>
+<h2 id="2-the-rules">2. The Rules</h2>
+<h3 id="r200">200. How to Play</h3>
+<p id="r200.1" class="rule"><a class="num" href="#r200.1">200.1.</a> Players take turns.</p>
+<p id="r200.2" class="rule"><a class="num" href="#r200.2">200.2.</a> On your turn, place one of your pieces on any empty space.</p>
+<p id="r200.3" class="rule"><a class="num" href="#r200.3">200.3.</a> If the piece you placed is now part of an even island, that island is removed: its pieces, and the spaces they were on, are removed from the board. Play then continues.</p>
+<p id="r200.4" class="rule"><a class="num" href="#r200.4">200.4.</a> The game ends when every space on the board is occupied or removed.</p>
+<p id="r200.5" class="rule"><a class="num" href="#r200.5">200.5.</a> When there are no more spaces to play on, the player with the most pieces on the board wins. Removed spaces count towards no one.</p>
+<h3 id="r201">201. Clarifications</h3>
+<p id="r201.1" class="rule"><a class="num" href="#r201.1">201.1.</a> Only pieces of the same colour count. If Black has a 1-piece island beside White's 3-piece island, neither is removed.</p>
+<p id="r201.2" class="rule"><a class="num" href="#r201.2">201.2.</a> Only the island containing the piece just placed is checked, including any islands that piece joined together. No other island of either colour is removed, and a removal never causes another.</p>
+<p id="r201.3" class="rule"><a class="num" href="#r201.3">201.3.</a> A removed space can never be played on, and it connects nothing.</p>
+<p id="r201.4" class="rule"><a class="num" href="#r201.4">201.4.</a> You may place a piece where it will be removed at once. You may not pass.</p>
+<p id="r201.5" class="rule"><a class="num" href="#r201.5">201.5.</a> If players share the most pieces, the game is a tie.</p>
+<hr>
+<h2 id="3-the-standard-game">3. The Standard Game</h2>
+<h3 id="r300">300. Conventions</h3>
+<p>These are the settings a game uses unless the players agree otherwise. Changing them changes the setup, not the game.</p>
+<p id="r300.1" class="rule"><a class="num" href="#r300.1">300.1.</a> There are two players. The player who moves first is called <strong>White</strong> and the other <strong>Black</strong>, whatever the colour of their pieces.</p>
+<p id="r300.2" class="rule"><a class="num" href="#r300.2">300.2.</a> The board is an 11 × 11 square grid, starting empty. Smaller boards such as 5 × 5 and 7 × 7 make shorter games. Other boards, such as hexagonal grids or boards whose edges wrap around, use the same rules; spaces that share an edge are adjacent.</p>
+<p id="r300.3" class="rule"><a class="num" href="#r300.3">300.3.</a> On a physical board, a removed space is covered or marked with a token of a third colour.</p>
+<hr>
+<h2 id="4-notation">4. Notation</h2>
+<h3 id="r400">400. Recording Games</h3>
+<p id="r400.1" class="rule"><a class="num" href="#r400.1">400.1.</a> On a square grid, columns are lettered from the left starting with <code>a</code>, and rows are numbered from the bottom starting with <code>1</code>. The bottom-left space is <code>a1</code>.</p>
+<p id="r400.2" class="rule"><a class="num" href="#r400.2">400.2.</a> A game is recorded as the spaces played, in order, numbered in rounds: <code>1. f6 e6 2. g7 c3</code>. A move that removes an island may be marked with <code>*</code>.</p>
+<p id="r400.3" class="rule"><a class="num" href="#r400.3">400.3.</a> In diagrams, the first player's pieces are open circles and the second player's are filled. A removed space is shaded and crossed.</p>
+<p id="r400.3a" class="rule sub"><a class="num" href="#r400.3a">400.3a</a> <em>Example:</em> A complete game on a 2 × 2 board.</p>
+<pre><code>Board: 2x2
+1. a2 b1 2. b2* a1*
+Result: 0-0, tie</code></pre>
+<p>White's second piece pairs up along the top row, and both pieces and their spaces are removed. Black does the same along the bottom. Nothing is left.</p>
+<hr>
+<h2 id="notes-for-new-players">Notes for New Players</h2>
+<ul><li><strong>Count before you connect.</strong> Add up the islands a piece would join, plus one for the piece itself. Odd is safe.</li><li><strong>A lone piece is always safe.</strong> It is an island of one.</li><li><strong>Every game ends.</strong> Each turn uses up one empty space, so a board of <em>N</em> spaces takes exactly <em>N</em> turns.</li><li><strong>No solid blocks.</strong> No island can ever be a filled 2 × 2 square or larger.</li></ul>
+<section class="footnotes"><ol><li id="fn-divergent"><strong>Divergent Nomalos</strong> is an alternate rule set, and the form in which the game was first played. When an island is removed its spaces stay, empty, and may be played again; the game ends when every space is occupied. A Divergent game is not guaranteed to end. <a class="back" href="#fnref-divergent-1">↩</a></li></ol></section>
+</main>
+</body>
+</html>
